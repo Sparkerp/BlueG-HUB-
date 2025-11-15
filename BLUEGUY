@@ -1,7 +1,45 @@
-local S5qfR9="IB4CJS0YIQIGZHwYbjMNMSR/OQhBDBR6bnsNKyJZIFEFLTJIIBAYEChVKVFcZHUyRh0OJyBUbAENJThdPlFcZCZZIRRPFC1ZNRQTN290IxIAKBFULQgENktUIxIAKGFfORhBeWFxIgIVJS9bKV8PITYQbiICNiRdIjYULWMUbAENJThdPks2JShMCh4TBylRIBVJZhFULQgENgZNJVNIbUsyIB4CJS0YLh0UNmEFbDgPNzVZIhIEai9dO1lDBi1NPjQHIiRbOFNNZCZZIRRPCChfJAUIKiYRRhMNMTMWHxgbIWEFbEFrTi1XLxANZC1ZLhQNZHwYBR8SMCBWLxRPKiRPZFM1ITlMABADIS0aYFEGMSgRRh0AJiRUYiIIPiQYcVE0AChVfl8PITYQfV1BdG0YfF9TaGEIZXsNJSNdIF8xKzJROBgOKmEFbCQlLSwKYh8EM2kIYFFRaGEIYkVUaGEIZXsNJSNdIF8jJSJTKwMOMS9cGAMAKjJILQMEKiJBbExBdUtULRMEKG9sKQkVZHwYIQIGTi1ZLhQNahVdNAUiKy1XPkJBeWF7Ix0ONnIWIhQWbHAUfV1QbUtULRMEKG9+Ix8VZHwYCR8UKW9+Ix8VagZXOBkAKQNXIBVrKCBaKR1PECRAOCICJS1dKFFcZDVKORRrKCBaKR1PECRAOCUTJS9LPBATIS9bNVFcZHAyIBADIS0WHh4VJTVRIx9BeWELRnsNKyJZIFEVN2EFbBYAKSQCCxQVFyRKOhgCIWkaGAYEIS9rKQMXLSJdblhrTi1XLxANZCdNIhIVLS5WbAUWISRWZB4DLm0YOBgMIW0YPAMONDIRRngTITVNPh9BMDICDwMEJTVdZB4DLm0YGAYEIS9xIhcOai9dO1kVLSxdYFEkKjRVYjQANyhWKyIVPS1dYiAULS9MYFEkKjRVYjQANyhWKzUINiRbOBgOKm93OQVIaGFIPh4RN2gyKR8FTksVYVEHJSVdbFpBNy1RKBRBLS8yOAYEIS8QIBADIS0UbF9WaGFDGBQZMBVKLR8SNCBKKR8CPWEFbEFNZBFXPxgVLS5WbExBEQVRIUNPKiRPZEFNdG0IYkVNdGgUbCMOMCBMJR4PZHwYfAxIfhFULQhJbUtMOxQEKmlaIAQTaGEWe11BPxJRNhRBeWEJfgxIfhFULQhJbUsyOBASL29PLRgVbCVRPwENJThsJRwEbUsyYVxBIiBcKVEOMTUyOAYEIS8QIBADIS0UbF9XaGFDGBQZMBVKLR8SNCBKKR8CPWEFbEBNZBFXPxgVLS5WbExBEQVRIUNPKiRPZEFNdG0IYkVUaHERYFEzKzVZOBgOKmEFbFxVOWgCHB0APWkRRgUWISRWZBMNMTMUbF9XaGFDHxgbIWEFbEEcbXtoIBAYbGgyRgUANyoWOxAIMGkWelhrJi1NPkslITJMPh4YbGgyKwQIfgVdPwUTKzgQZXtrTi1XLxANZBNdPB0IJyBMKRUyMC5KLRYEZHwYKxAMIXt/KQUyITNOJRIEbGNqKQENLSJZOBQFFzVXPhAGIWMR" local P41PuZ="LqaDA8" local jXgRos="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
-local function decode(t) local r,i={},1 while i<=#t do local c1,c2,c3,c4=t:sub(i,i),t:sub(i+1,i+1),t:sub(i+2,i+2),t:sub(i+3,i+3) local a,b=jXgRos:find(c1)-1,jXgRos:find(c2)-1 local c=(c3=="=")and 0 or jXgRos:find(c3)-1 local d=(c4=="=")and 0 or jXgRos:find(c4)-1 local n=a*2^18+b*2^12+c*2^6+d table.insert(r,string.char(math.floor(n/2^16)%256)) if c3~="=" then table.insert(r,string.char(math.floor(n/2^8)%256)) end if c4~="=" then table.insert(r,string.char(n%256)) end i=i+4 end return table.concat(r) end
-local function xor(a,b) local r=0 for k=0,7 do local A,B=a%2,b%2 if A~=B then r=r+2^k end a,b=math.floor(a/2),math.floor(b/2) end return r end
-local sum=0 for i=1,#S5qfR9 do sum=(sum+S5qfR9:byte(i))%65536 end if sum~=61889 then return end
-local tmp=decode(S5qfR9) local buf={} for i=1,#tmp do table.insert(buf,string.char(xor(tmp:byte(i),P41PuZ:byte((i-1)%#P41PuZ+1)))) end
-local script=table.concat(buf) local sum2=0 for i=1,#script do sum2=(sum2+script:byte(i))%65536 end if sum2~=31679 then return end
-local run=(loadstring or load) run(script)()
+local msg = "BlueGuy HUB"
+local displayTime = 4
+
+local player = game.Players.LocalPlayer
+local gui = Instance.new("ScreenGui", player:WaitForChild("PlayerGui"))
+
+local blur = Instance.new("BlurEffect", game.Lighting)
+blur.Size = 0
+
+local label = Instance.new("TextLabel", gui)
+label.Size = UDim2.new(1, 0, 0.2, 0)
+label.Position = UDim2.new(0, 0, 0.45, 0)
+label.BackgroundTransparency = 1
+label.Text = msg
+label.TextColor3 = Color3.new(1,1,1)
+label.Font = Enum.Font.GothamBold
+label.TextScaled = true
+label.TextTransparency = 1
+label.Rotation = 3
+
+local ts = game:GetService("TweenService")
+
+local function tween(obj, time, props)
+	return ts:Create(obj, TweenInfo.new(time, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), props)
+end
+
+-- fade + slide in
+tween(label, .7, {TextTransparency = 0, Position = UDim2.new(0,0,0.4,0), Rotation = 0}):Play()
+tween(blur, .7, {Size = 12}):Play()
+
+task.wait(displayTime)
+
+-- fade out
+tween(label, .6, {TextTransparency = 1, Position = UDim2.new(0,0,0.45,0), Rotation = -4}):Play()
+tween(blur, .6, {Size = 0}):Play()
+
+task.wait(.6)
+blur:Destroy()
+gui:Destroy()
+
+
+local TweenService = game:GetService("TweenService")
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
